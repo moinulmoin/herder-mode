@@ -1,16 +1,9 @@
-# Role preferences
+# Worker and tool preferences
 
-This is a preference list, not a live inventory. Edit only this table to tune routing. Leave `auto` until you have a preference. For explicit choices list exact host-reported provider/model pairs in descending order, separated by commas. No account details or keys.
+The parent is the user's choice. These preferences never require a worker. For a real choice, read `~/.config/herder-mode/preferences.md` if present on this host. It is optional, personal and outside the project. Without it, use `auto`. Don't search other files for preferences.
 
-| Role | Preferred targets | Optimize for |
-| --- | --- | --- |
-| Plan or challenge | auto | Finding consequential assumptions and tradeoffs |
-| Implement | auto | Correct code in this stack and reliable tool use |
-| UI | auto | Interpreting references and inspecting actual renders |
-| Review | auto | Independent reasoning, concrete failure cases |
-| Verify | auto | Real runtime, browser and test access |
+Resolve each role separately: **current task > current conversation > personal defaults > auto**. A task override expires with that task. A session override stays in that conversation only. An explicit `auto` clears a lower preference for its scope. Save a default only on explicit request; update just that key, never store credentials. A request to use a model or tool is not permission to change accounts, billing or access.
 
-1. Honor user constraints first. A required target is a requirement, not a suggestion. If unavailable, say so rather than substituting. Never change accounts, buy access or switch to metered billing to fill a role.
-2. Filter for tools, permissions, locality and input support. A vision model without a screenshot is not a visual check. A catalog entry alone does not prove access.
-3. Prefer the current session when it can do the work. For independent review prefer another family, not the same model via another provider. If none is available, use a fresh same-family context, then a local self-check as last resort. Name the limitation honestly.
-4. Use the first eligible preference or the best evidenced match for `auto`. If there's no basis for a ranking, use the host default. Don't benchmark or enumerate every provider on each task. Never claim a model switch that didn't occur.
+Use one `- role: preference` line per choice. Worker roles: `plan`, `implement`, `ui`, `review`, `verify`. Use an available provider/model pair or `auto`. Tool roles: `browser`, `design`, `mobile`. For example, “use A for reviews this session, but B for this patch” changes only `review`: B now, A next task, personal default in a new chat.
+
+For `auto`, prefer doing the work directly. When delegating, match the actual stack, inputs and required tools; prefer another model family for independent review. Use the host default if there is no evidence for a better choice. Don't invent identifiers, silently replace an explicit choice or pretend a self-check is independent. If an explicitly required worker is unavailable, mark that step blocked and continue only independent work. A personal tool preference applies only within the host's permissions and the user's request.

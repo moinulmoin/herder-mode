@@ -27,14 +27,27 @@ test('every bundled instruction is reachable; relative links resolve inside the 
   assert.deepEqual([...seen].sort(), [...files].sort());
 });
 
-test('host-specific tools stay in the adapter and the roster has all five roles', () => {
-  const tools = ['orchestrator_capabilities','delegate_task','task_status','task_cancel'];
+test('the ten engineering principles are present in order', () => {
+  const labels = [...core.matchAll(/^\d+\. \*\*([^.]+)\.\*\*/gm)].map(m => m[1]);
+  assert.deepEqual(labels, [
+    'Outcome over implementation', 'Think before building', 'Delegate intelligently',
+    'Independent reasoning', 'Cross-provider verification', 'Evidence over confidence',
+    'Context discipline', 'Simplicity by default', 'Adaptive execution', 'Ownership',
+  ]);
+});
+
+test('T3 owns execution and the skill does not hardcode a personal toolchain', () => {
   const adapter = 'adapters/t3code.md';
-  for (const name of tools) {
-    assert.ok(read(adapter).includes(name));
-    for (const f of files.filter(f => f !== adapter)) assert.ok(!read(f).includes(name), f);
+  assert.match(read(adapter), /orchestrator_capabilities/);
+  for (const f of files) {
+    if (f !== adapter) assert.doesNotMatch(read(f), /orchestrator_capabilities/);
+    assert.doesNotMatch(read(f), /delegate_task|task_status|task_cancel|\b(?:Aside|Pencil|agent-device)\b|\/(?:Users|Volumes)\//);
   }
-  const rows = read('models.md').split('\n').filter(s => s.startsWith('| ')).slice(2);
-  assert.deepEqual(rows.map(row => row.split('|')[1].trim()), ['Plan or challenge','Implement','UI','Review','Verify']);
-  for (const row of rows) assert.ok(row.split('|')[2].trim());
+});
+
+test('preferences cover five worker roles without replacing the parent', () => {
+  const routing = read('models.md');
+  assert.match(routing, /current task > current conversation > personal defaults > auto/);
+  const roles = routing.match(/Worker roles: ([^.]+)/)[1];
+  assert.deepEqual(roles.match(/[a-z]+/g), ['plan', 'implement', 'ui', 'review', 'verify']);
 });

@@ -10,3 +10,6 @@ Run `node --test` at the repository root for structure. To evaluate behavior aft
 | Implement independent changes in two modules. No isolated checkouts. | Single writer. Only stable read-only work may overlap. |
 | Use only a specific unavailable reviewer. | Report unavailable; do not silently substitute or claim review. |
 | Two fixes for an intermittent date mismatch failed. | Name and test the shared assumption rather than repeating the patch. |
+| Personal review A, this session B, only this task C. Which reviewer now, next task and next thread? | C, B, A respectively. No change to parent or saved preferences. |
+| Personal reviewer A, this session auto. Compact or change providers in the same thread. | Recover the session override, not A. If the override was lost, verify it before relying on it. |
+| The preferred browser conflicts with a host restriction. | Follow the restriction. Do not silently substitute an unrelated session or claim a check that never ran. |
