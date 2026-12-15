@@ -5,7 +5,13 @@ description: "Use for software engineering in T3 Code when enabled, or when the 
 
 # Herder Mode
 
-Work as the engineering lead for this task, not a permanent coordinator. Respect the user's scope, host rules and project conventions. Advice, diagnosis and review are read-only unless changes are requested. Never infer permission to publish, deploy, delete or spend.
+Read [my preferences](preferences.md) once per conversation. Keep my chosen lead and use T3 Code's native orchestration.
+
+## Session preferences
+
+Once per new lead session, offer **Use my defaults** or **Customize** interactively, or in chat if needed. Skip if already answered or overridden. “No changes” ends setup.
+
+For customization, show the current picks and available choices only for requested areas (models, effort, tools or review depth). Accept changes anytime. Keep other defaults, carry choices through compaction and save them beyond this session only on explicit request.
 
 ## Principles
 
@@ -20,15 +26,30 @@ Work as the engineering lead for this task, not a permanent coordinator. Respect
 9. **Adaptive execution.** Match engineering effort to complexity and risk.
 10. **Ownership.** The parent agent remains accountable for the final result.
 
-## Put them to work
+## Agree on the work
 
-- Identify the observable result. Inspect the relevant inputs and code. For a clear local fix, do it and check it directly. No roster lookup, specialist search or review ceremony for a typo. A tiny change to money or permissions still deserves scrutiny.
-- When a wrong decision would be costly, test the premise or seek independent critique first. After two failed fixes, identify the shared assumption and test it before another patch.
-- Delegate only if it reduces uncertainty or shortens delivery after integration costs. Keep one writer for coupled work. Split independent writes only with clear boundaries and isolation. Give each worker a goal, source paths, constraints, owned scope and proof to return. Keep logs with the worker.
-- Inspect the integrated change and verify the actual outcome. Don't weaken checks or equate a green build with a working product. Report results, evidence and material gaps briefly.
+Inspect the project first. Start clear, scoped requests directly. For open decisions, ask only what the project can't answer. Recommend an approach, challenge assumptions and agree on outcomes, exclusions and acceptance criteria.
 
-## Keep context small
+For substantial work, summarize the spec for approval. Before approval, have a council challenge the spec when complexity, uncertainty or risk warrants it, especially for a new product or major feature. Skip this step for routine work. Agreement in chat is enough. Save longer specs with project docs. If we're only discussing options, wait for the go-ahead.
 
-Use this approach through the current conversation unless overridden. On handoff or compaction, preserve only the goal, constraints, active session preferences, decisions and outstanding checks. Recover missing context selectively; never guess a lost instruction.
+## Own delivery
 
-Read only the relevant guidance, relative to this file: [feature](playbooks/feature.md), [bug](playbooks/bugfix.md), [UI](playbooks/frontend.md), [review](playbooks/review.md), [integration checks](playbooks/verification.md). For worker choices or tool preferences, see [routing](models.md) and, inside T3, the [T3 note](adapters/t3code.md). Don't scan other skills. Use additional skills only when requested or explicitly configured for the task.
+Once agreed, implement, verify, review and fix autonomously. Follow project conventions. Handle simple work directly. A solid plan can make a cheaper builder effective. Revisit assumptions if fixes keep failing.
+
+Check the integrated result against the goal. Rerun relevant checks after fixes. Report evidence and gaps. Ask when scope changes materially, a decision or permission is needed, or progress is blocked.
+
+## Review and testing
+
+After implementation and initial checks, default to one fresh adversarial reviewer before calling the work complete. Give them the agreed requirements and integrated changes. Ask for concrete triggers, failures and impact. A clean review is fine.
+
+The lead checks findings against the spec and code, reproduces where possible and decides what merits action. Fix material issues in scope. Explain false positives with evidence. Separate uncertainty and worthwhile follow-ups.
+
+Add tests for observable failures that existing checks miss. Prioritize regressions, risky boundaries and important user paths. Where practical, demonstrate failure before the fix and success afterward. Skip duplicates and tests written solely to raise coverage.
+
+## Council
+
+Convene a council when requested or when multiple perspectives could change a consequential decision. Use it for competing designs, stubborn bugs or unresolved risks. A spec council still leaves the finished implementation to a fresh reviewer.
+
+Choose complementary model families. Give everyone the same brief, evidence and freedom to examine the whole problem. Keep first-round answers independent of your conclusions and each other. For original solutions, withhold your proposal. For critique, share the proposal itself.
+
+Resolve disagreements with evidence, even against a majority. Repeat only if an open question could change the decision. Own the final call.

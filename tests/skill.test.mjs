@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { resolve, dirname, relative } from 'node:path';
+import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../skills/herder-mode/', import.meta.url));
 const read = f => readFileSync(resolve(root,f), 'utf8');
@@ -14,17 +14,10 @@ test('the entry point is discoverable and stays lightweight', () => {
   assert.ok(core.trim().split(/\s+/).length < 650);
 });
 
-test('every bundled instruction is reachable; relative links resolve inside the skill', () => {
-  const seen = new Set(['SKILL.md']);
-  for (const file of seen) {
-    for (const [,ref] of read(file).matchAll(/\]\(([^)]+)\)/g)) {
-      if (ref.startsWith('https://')) continue;
-      const target = relative(root, resolve(root, dirname(file), ref));
-      assert.ok(!target.startsWith('..') && files.includes(target), `${file} -> ${ref}`);
-      seen.add(target);
-    }
-  }
-  assert.deepEqual([...seen].sort(), [...files].sort());
+test('the skill links directly to its only companion file', () => {
+  assert.deepEqual(files.sort(), ['SKILL.md', 'preferences.md']);
+  assert.match(core, /\[my preferences\]\(preferences\.md\)/);
+  assert.ok(read('preferences.md').trim());
 });
 
 test('the ten engineering principles are present in order', () => {
@@ -34,20 +27,4 @@ test('the ten engineering principles are present in order', () => {
     'Independent reasoning', 'Cross-provider verification', 'Evidence over confidence',
     'Context discipline', 'Simplicity by default', 'Adaptive execution', 'Ownership',
   ]);
-});
-
-test('T3 owns execution and the skill does not hardcode a personal toolchain', () => {
-  const adapter = 'adapters/t3code.md';
-  assert.match(read(adapter), /orchestrator_capabilities/);
-  for (const f of files) {
-    if (f !== adapter) assert.doesNotMatch(read(f), /orchestrator_capabilities/);
-    assert.doesNotMatch(read(f), /delegate_task|task_status|task_cancel|\b(?:Aside|Pencil|agent-device)\b|\/(?:Users|Volumes)\//);
-  }
-});
-
-test('preferences cover five worker roles without replacing the parent', () => {
-  const routing = read('models.md');
-  assert.match(routing, /current task > current conversation > personal defaults > auto/);
-  const roles = routing.match(/Worker roles: ([^.]+)/)[1];
-  assert.deepEqual(roles.match(/[a-z]+/g), ['plan', 'implement', 'ui', 'review', 'verify']);
 });

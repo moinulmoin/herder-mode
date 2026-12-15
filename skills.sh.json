@@ -1,0 +1,12 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "T3 Code",
+      "description": "Agree on scope, delegate implementation and verify the result with independent review.",
+      "skills": [
+        "herder-mode"
+      ]
+    }
+  ]
+}
