@@ -28,3 +28,10 @@ test('the ten engineering principles are present in order', () => {
     'Context discipline', 'Simplicity by default', 'Adaptive execution', 'Ownership',
   ]);
 });
+
+test('project overrides stay local unless a global save is explicit', () => {
+  assert.match(core, /apply `\.herder\/preferences\.md` from the project root if present/);
+  assert.match(core, /Session overrides take precedence/);
+  assert.match(core, /“Remember this” saves only the requested overrides in the project file/);
+  assert.match(core, /Change global defaults only on explicit request to save globally/);
+});

@@ -11,6 +11,10 @@ The skill is two Markdown files.
 
 At the start of a lead session, pick **Use my defaults** or **Customize**. Change only what matters, then override any choice in chat as you go. For example, “Keep the builder, but use Astra for the final review this session.” Session choices leave the saved defaults alone.
 
+Session choices take priority over project preferences, which override global defaults. Herder reads `.herder/preferences.md` in the project root when present. “Remember this” creates or updates that file with just the requested overrides. Only an explicit request to save globally changes global defaults.
+
+> For this project, use Hydrogen on agy for planned builds. Remember this.
+
 A clear bug report can be enough to start. For a feature with open questions, I want the lead to read the code first, interview me about the remaining decisions and challenge shaky assumptions before we settle on a spec. Once we agree, the lead works through completion and tells me what it verified, what remains uncertain and where it needs my input.
 
 For example, here are three prompts I'd use in a T3 thread.
@@ -49,7 +53,7 @@ For automatic activation, I put this instruction in the lead provider's global i
 
 ## Make it yours
 
-The provider IDs, quotas and tool choices are personal. For lasting changes, edit [preferences.md](skills/herder-mode/preferences.md) in your own source copy and install from that repository. Match each provider instance ID and model ID to your T3 catalog. For a one-off change, say it in the thread.
+The provider IDs, quotas and tool choices are personal. For global defaults that survive reinstalls, edit [preferences.md](skills/herder-mode/preferences.md) in your own source copy and install from that repository. Match each provider instance ID and model ID to your T3 catalog. For a one-off change, say it in the thread.
 
 > For this task, use Hydrogen on agy for the build. If that runs out, ask me before switching.
 

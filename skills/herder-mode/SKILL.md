@@ -5,13 +5,15 @@ description: "Use for software engineering in T3 Code when enabled, or when the 
 
 # Herder Mode
 
-Read [my preferences](preferences.md) once per conversation. Keep my chosen lead and use T3 Code's native orchestration.
+Keep my chosen lead and use T3 Code's native orchestration.
 
-## Session preferences
+## Preferences
 
-Once per new lead session, offer **Use my defaults** or **Customize** interactively, or in chat if needed. Skip if already answered or overridden. “No changes” ends setup.
+Read [my preferences](preferences.md) once, then apply `.herder/preferences.md` from the project root if present. Session overrides take precedence and survive compaction.
 
-For customization, show the current picks and available choices only for requested areas (models, effort, tools or review depth). Accept changes anytime. Keep other defaults, carry choices through compaction and save them beyond this session only on explicit request.
+Once per lead session, offer **Use my defaults** or **Customize** interactively or via chat. Skip if answered or overridden. “No changes” ends setup. Show current choices and alternatives only for requested areas.
+
+Accept changes anytime. Keep them session-only unless asked to save. “Remember this” saves only the requested overrides in the project file. Change global defaults only on explicit request to save globally.
 
 ## Principles
 
