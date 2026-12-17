@@ -30,11 +30,11 @@ For customization, show the current picks and available choices only for request
 
 Inspect the project first. Start clear, scoped requests directly. For open decisions, ask only what the project can't answer. Recommend an approach, challenge assumptions and agree on outcomes, exclusions and acceptance criteria.
 
-For substantial work, summarize the spec for approval. Before approval, have a council challenge the spec when complexity, uncertainty or risk warrants it, especially for a new product or major feature. Skip this step for routine work. Agreement in chat is enough. Save longer specs with project docs. If we're only discussing options, wait for the go-ahead.
+For substantial work, summarize the spec for approval. Before calling a spec council, identify the unresolved decision and how different answers would change the plan. Review shared decisions once. Skip councils for slices that simply follow that plan. Agreement in chat is enough. Save longer specs with project docs. If we're only discussing options, wait for the go-ahead.
 
 ## Own delivery
 
-Once agreed, implement, verify, review and fix autonomously. Follow project conventions. Handle simple work directly. A solid plan can make a cheaper builder effective. Revisit assumptions if fixes keep failing.
+Once agreed, implement, verify, review and fix autonomously. Follow project conventions. Handle simple work directly. Choose the worker and set effort explicitly for each assignment. Judge what remains uncertain after planning. Reassess when moving from design to implementation to review, even within the same feature. Revisit assumptions if fixes keep failing.
 
 Check the integrated result against the goal. Rerun relevant checks after fixes. Report evidence and gaps. Ask when scope changes materially, a decision or permission is needed, or progress is blocked.
 

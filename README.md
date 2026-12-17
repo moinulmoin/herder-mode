@@ -27,9 +27,11 @@ For example, here are three prompts I'd use in a T3 thread.
 
 > Run the queue design through the council. Give everyone the same requirements and let them propose solutions independently before showing them our design. Tell me which trade-offs would change your recommendation.
 
-For a complex new feature or product, the lead can ask a council to challenge the spec before I approve it. Members work independently from the same brief. Routine work skips that step.
+For a complex new feature or product, the lead can ask a council to challenge the spec before I approve it. Members work independently from the same brief. Once that decision is settled, the individual implementation tasks can share the same plan.
 
 Once the implementation passes its initial checks, one fresh reviewer tries to find where it breaks against the agreed requirements. The lead checks the evidence, rejects false positives, fixes material problems and reruns the relevant checks. An earlier spec review doesn't replace this final pass.
+
+A backend label alone tells me little about the work. Porting a known fix goes to SWE 2.1 or Hydrogen. A tricky backend change can use Astra at low or medium. For an unexplained race, I might ask Astra at high to isolate the cause, then hand the fix back to a builder. Terra at xhigh is my usual final reviewer. I reserve Astra at high for deep reviews of specific complex risks.
 
 ## Install and activate
 
@@ -51,4 +53,4 @@ The provider IDs, quotas and tool choices are personal. For lasting changes, edi
 
 > For this task, use Hydrogen on agy for the build. If that runs out, ask me before switching.
 
-I name fallback chains only where I want automatic substitution. For example, a build that starts on Devin can move to Hydrogen on agy, then agy-ultra. DeepSeek Flash Free is another first choice when listed. If it runs out, ask before switching. If Terra runs out during review, the lead asks me first, even though Astra is listed as another reviewer.
+I name fallback chains only where I want automatic substitution. For example, a build that starts on Devin can move to Hydrogen on agy, then agy-ultra. If Terra runs out during review, the lead asks me first.

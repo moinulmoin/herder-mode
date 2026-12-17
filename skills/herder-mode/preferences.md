@@ -6,16 +6,15 @@ I choose the lead, usually Neon on agy-ultra (`antigravity_antigravity_ultra` ·
 
 **Fallbacks** — If a model or provider runs out of quota or becomes unavailable, use only the next fallback I've explicitly named for that work here or in conversation. If none is defined or the list is exhausted, tell me what ran out and ask which model and provider to use. Wait for my answer before substituting. Favorites, alternatives and other council members don't count as automatic fallbacks.
 
-- **Planned builds** — DeepSeek V4.1 Flash Free (`opencode` · `opencode/deepseek-v4.1-flash-free`) is a first choice alongside Devin when the free entry is available. Use high, or xhigh for harder builds if offered. Never substitute max or the unmarked model without asking.
-- **Devin builds** — Use Devin (`acpRegistry_devin` · `swe-2-1-medium`) at medium or high, up to xhigh. Fall back to Hydrogen on `agy` · `gemini-4-hydrogen`, then agy-ultra (`antigravity_antigravity_ultra` · `gemini-4-hydrogen`). Use low through xhigh for Hydrogen. These builders can implement an established design.
+- **Planned builds** — Start with Devin (`acpRegistry_devin` · `swe-2-1-medium`), then fall back to Hydrogen on `agy` · `gemini-4-hydrogen`, then agy-ultra (`antigravity_antigravity_ultra` · `gemini-4-hydrogen`). For both, use medium for clear steps, high for several interacting changes and xhigh for demanding but well-specified work. This includes backend and native code, ports, tests and fixes that follow a known pattern.
 - **Quick research, repository exploration and small tasks** — Use `pi` · `zai/glm-5.3-flash` at high, low for trivial work. Hydrogen on `agy` · `gemini-4-hydrogen` is another option.
-- **Serious backend work and debugging** — Start with Astra on `codex` · `gpt-6.3-astra`. Fall back to `pi` · `openai/gpt-6.3-astra`. Use low or medium with a lead-provided plan. Start difficult debugging at medium, raise to high for unresolved complexity. Reserve xhigh for exceptional debugging, audits or second opinions.
-- **Final adversarial review** — For the fresh reviewer checking the completed implementation, prefer Terra (`codex` · `gpt-6.1-terra`) at high, xhigh for critical changes. Astra (`codex` · `gpt-6.3-astra`) can provide an alternative review.
+- **Backend and debugging** — Use Astra (`codex` · `gpt-6.3-astra`, fallback `pi` · `openai/gpt-6.3-astra`) only when a specific technical difficulty remains. Use low for a precise fix with a known cause, medium for reasoning across components or tracing a failure. Keep implementation at low or medium. For a genuinely unresolved problem such as a race with competing explanations, isolate the diagnosis for Astra high, then reassess the build.
+- **Final adversarial review** — Default to Terra (`codex` · `gpt-6.1-terra`) at xhigh. Choose Astra (`codex` · `gpt-6.3-astra`) at high for a deep review that must reason through a complex failure, such as a recovery path that could apply the same operation twice. Identify the specific risk before choosing Astra. Neither reviewer automatically replaces the other on quota exhaustion.
 - **Design** — Use Opus (`claudeAgent` · `claude-opus-5-5`) at medium for established patterns, high for original visual direction or difficult UX decisions. Be mindful of quota.
 
 ## Council
 
-When using a council for spec critique or difficult architecture, start with Astra (`codex` · `gpt-6.3-astra`) at high and `pi` · `zai/glm-5.4` at max. Add Opus when its perspective justifies the quota. Favor Terra for implementation reviews. Neon can contribute when it isn't leading. Use the provider and model pairs above for each named member. Choose members for their strengths and give them the same question.
+When using a council for spec critique or difficult architecture, start with Astra (`codex` · `gpt-6.3-astra`) at high and `pi` · `zai/glm-5.4` at max. Add Opus when its perspective justifies the quota. Neon can contribute when it isn't leading. Use the provider and model pairs above for each named member. Choose members for their strengths and give them the same question.
 
 ## Tools
 
